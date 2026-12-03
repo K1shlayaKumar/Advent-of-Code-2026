@@ -36,5 +36,27 @@ int main() {
 
   cout << total << "\n";
 
+  array<int, 6> remaining{0};
+
+  for (char c : input) {
+    remaining[waypoints.find(c)]++;
+  }
+
+  cur = 0;
+  ll max_total = 0;
+
+  for (int i = 0; i < input.size(); i++) {
+    for (int step = 6; step >= 1; step--) {
+      int next = (cur + step) % 6;
+      if (remaining[next] > 0) {
+        remaining[next]--;
+        max_total += step;
+        cur = next;
+        break;
+      }
+    }
+  }
+
+  cout << max_total << "\n";
   return 0;
 }
