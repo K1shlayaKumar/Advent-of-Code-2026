@@ -6,13 +6,6 @@ using namespace std;
   cin.tie(NULL);                                                               \
   cout.tie(NULL);
 
-using ll = long long;
-using ld = long double;
-using vi = vector<int>;
-using vll = vector<ll>;
-using pii = pair<int, int>;
-using pll = pair<ll, ll>;
-
 int main() {
   fast_io;
 
@@ -43,9 +36,9 @@ int main() {
   }
 
   cur = 0;
-  ll max_total = 0;
+  int max_total = 0;
 
-  for (int i = 0; i < input.size(); i++) {
+  for (int i : input) {
     for (int step = 6; step >= 1; step--) {
       int next = (cur + step) % 6;
       if (remaining[next] > 0) {
